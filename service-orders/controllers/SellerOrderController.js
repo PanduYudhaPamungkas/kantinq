@@ -31,6 +31,31 @@ class SellerOrderController {
                 message: "Gagal mengambil data pesanan: " + error.message,
             });
         }
+        try {
+            for (const item of items) {
+                // Order Service bertindak sebagai klien, menembak API Menu Service (Laravel)
+                const response = await fetch(
+                    `http://localhost:8000/api/menus/${item.menu_id}`,
+                );
+
+                if (response.ok) {
+                    const menuData = await response.json();
+                    console.log(
+                        `Validasi sukses: Menu ${menuData.name} tersedia.`,
+                    );
+                } else {
+                    console.warn(
+                        `Menu ID ${item.menu_id} tidak divalidasi, tapi proses dilanjutkan (Mode Demo).`,
+                    );
+                }
+            }
+        } catch (error) {
+            console.error(
+                "Gagal menghubungi Menu Service (Laravel mati/port berbeda).",
+                error.message,
+            );
+            // Aplikasi TIDAK akan return error 500 di sini, pesanan tetap aman dilanjutkan!
+        }
     }
 
     // PUT: Mengubah Status Pesanan (Seller)
