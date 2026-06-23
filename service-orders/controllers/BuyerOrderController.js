@@ -20,6 +20,7 @@ class BuyerOrderController {
                 message: "Validasi gagal: seller_id dan items wajib diisi.",
             });
         }
+
         const t = await sequelize.transaction();
 
         try {
@@ -57,7 +58,7 @@ class BuyerOrderController {
                     const modifiersData = item.modifiers.map((mod) => ({
                         order_item_id: orderItem.id,
                         modifier_id: mod.modifier_id,
-                        modifier_name: mod.modifier_name, // Snapshot
+                        modifier_name: mod.modifier_name,
                     }));
 
                     await OrderItemModifier.bulkCreate(modifiersData, {

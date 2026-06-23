@@ -94,7 +94,10 @@ export default function MakeOrder() {
                         qty: qty,
                         subtotal_price: grandTotal,
                         modifier_ids: flatModifiers.map((m) => m.id),
-                        modifiers: flatModifiers,
+                        modifiers: flatModifiers.map((m) => ({
+                            modifier_id: m.id,
+                            modifier_name: m.name,
+                        })),
                     },
                 ],
             };
@@ -248,7 +251,7 @@ export default function MakeOrder() {
                                                             }}
                                                             checked={isChecked}
                                                             onChange={() =>
-                                                                handleToggleModifier(
+                                                                handleModifierToggle(
                                                                     group.id,
                                                                     mod,
                                                                     group.max_selections,
